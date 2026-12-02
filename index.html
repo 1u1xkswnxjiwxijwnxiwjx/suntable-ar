@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>SunTable AR</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1d22; font-family: system-ui, -apple-system, sans-serif; }
+  canvas { display: block; touch-action: none; }
+  #overlay { position: fixed; inset: 0; pointer-events: none; color: #fff; }
+  #overlay > * { pointer-events: auto; }
+  #gesture { position: absolute; inset: 0; pointer-events: auto; touch-action: none; background: transparent; }
+  .panel { position: absolute; left: 10px; right: 10px; bottom: 12px; background: rgba(20,22,28,.82);
+           border-radius: 14px; padding: 10px 12px; font-size: 13px; backdrop-filter: blur(6px); }
+  .row { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+  .row label { width: 44px; opacity: .75; }
+  .row input[type=range] { flex: 1; }
+  .row .val { width: 74px; text-align: right; font-variant-numeric: tabular-nums; }
+  button { background: #2f6fed; color: #fff; border: 0; border-radius: 8px; padding: 7px 10px; font-size: 13px; }
+  button.ghost { background: rgba(255,255,255,.14); }
+  button.on { background: #e0892b; }
+  #top { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 8px; align-items: flex-start; }
+  #status { background: rgba(20,22,28,.75); padding: 6px 10px; border-radius: 8px; font-size: 12px; flex: 1; }
+  #fps { background: rgba(20,22,28,.75); padding: 6px 8px; border-radius: 8px; font-size: 12px; font-variant-numeric: tabular-nums; }
+  #card { position: absolute; top: 52px; right: 8px; width: 190px; background: rgba(20,22,28,.9); border-radius: 12px;
+          padding: 8px; font-size: 11px; display: none; }
+  #card h3 { margin: 0 0 6px; font-size: 14px; }
+  #card table { width: 100%; border-collapse: collapse; }
+  #card td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  #legend { display: none; align-items: center; gap: 6px; font-size: 11px; margin-top: 4px; }
+  #legend .bar { flex: 1; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #2c1e5c, #8a2e6f, #e0603a, #f9d24a); }
+  #enter { position: absolute; left: 50%; top: 45%; transform: translate(-50%,-50%); font-size: 17px; padding: 14px 22px; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./lib/three.module.js", "three/addons/": "./lib/addons/" } }
+</script>
+</head>
+<body>
+<div id="overlay">
+  <div id="gesture"></div>
+  <div id="top">
+    <div id="status">Loading…</div>
+    <div id="fps">-- fps</div>
+  </div>
+  <div id="card"></div>
+  <button id="enter" style="display:none">Start AR</button>
+  <div class="panel" id="ui">
+    <div class="row"><label>Date</label><input id="day" type="range" min="1" max="365" value="355"><span class="val" id="dayv"></span></div>
+    <div class="row"><label>Time</label><input id="tod" type="range" min="300" max="1260" step="5" value="900"><span class="val" id="todv"></span></div>
+    <div class="row" style="flex-wrap:wrap">
+      <button class="ghost" data-day="80">Mar 21</button>
+      <button class="ghost" data-day="172">Jun 21</button>
+      <button class="ghost" data-day="355">Dec 21</button>
+      <button id="play" class="ghost">▶ Day</button>
+      <button id="pv" class="ghost">PV layer</button>
+      <button id="photo" class="ghost on" style="display:none">Photo</button>
+      <button id="replace" class="ghost" style="display:none">Re-place</button>
+    </div>
+    <div id="legend"><span id="lmin"></span><div class="bar"></div><span id="lmax"></span></div>
+    <div class="row" style="opacity:.65;font-size:11px" id="sunv"></div>
+  </div>
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

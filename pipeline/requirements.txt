@@ -1,0 +1,7 @@
+numpy
+pandas
+shapely>=2
+pvlib
+trimesh
+mapbox_earcut
+embreex
